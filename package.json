@@ -1,0 +1,22 @@
+{
+  "name": "js-cli-calculator",
+  "version": "1.0.0",
+  "description": "A Node.js CLI calculator app with basic arithmetic operations",
+  "main": "src/calculator.js",
+  "bin": {
+    "calculator": "src/calculator.js"
+  },
+  "scripts": {
+    "test": "jest"
+  },
+  "keywords": [
+    "calculator",
+    "cli",
+    "arithmetic"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "jest": "^29.7.0"
+  }
+}
