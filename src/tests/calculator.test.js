@@ -170,4 +170,143 @@ describe('Calculator', () => {
       expect(d).toBe(5);
     });
   });
+
+  describe('Modulo', () => {
+    test('should calculate modulo with positive numbers', () => {
+      expect(calculator.modulo(5, 2)).toBe(1);
+    });
+
+    test('should calculate modulo with result of zero', () => {
+      expect(calculator.modulo(10, 5)).toBe(0);
+    });
+
+    test('should calculate modulo with positive and negative numbers', () => {
+      expect(calculator.modulo(10, -3)).toBe(1);
+    });
+
+    test('should calculate modulo with two negative numbers', () => {
+      expect(calculator.modulo(-10, -3)).toBe(-1);
+    });
+
+    test('should calculate modulo with negative and positive numbers', () => {
+      expect(calculator.modulo(-5, 2)).toBe(-1);
+    });
+
+    test('should throw error when modulo by zero', () => {
+      expect(() => {
+        calculator.modulo(10, 0);
+      }).toThrow('Cannot perform modulo by zero');
+    });
+
+    test('should handle modulo with large numbers', () => {
+      expect(calculator.modulo(1000, 7)).toBe(6);
+    });
+  });
+
+  describe('Power', () => {
+    test('should calculate power with positive base and exponent', () => {
+      expect(calculator.power(2, 3)).toBe(8);
+    });
+
+    test('should calculate power with exponent of zero', () => {
+      expect(calculator.power(5, 0)).toBe(1);
+    });
+
+    test('should calculate power with exponent of one', () => {
+      expect(calculator.power(7, 1)).toBe(7);
+    });
+
+    test('should calculate power with negative exponent', () => {
+      expect(calculator.power(2, -2)).toBe(0.25);
+    });
+
+    test('should calculate power with negative base', () => {
+      expect(calculator.power(-2, 3)).toBe(-8);
+    });
+
+    test('should calculate power with negative base and even exponent', () => {
+      expect(calculator.power(-2, 2)).toBe(4);
+    });
+
+    test('should calculate power with decimal base', () => {
+      expect(calculator.power(2.5, 2)).toBe(6.25);
+    });
+
+    test('should calculate power with decimal exponent', () => {
+      expect(calculator.power(16, 0.5)).toBe(4);
+    });
+
+    test('should handle large exponents', () => {
+      expect(calculator.power(10, 3)).toBe(1000);
+    });
+  });
+
+  describe('Square Root', () => {
+    test('should calculate square root of positive number', () => {
+      expect(calculator.squareRoot(16)).toBe(4);
+    });
+
+    test('should calculate square root of perfect square', () => {
+      expect(calculator.squareRoot(25)).toBe(5);
+    });
+
+    test('should calculate square root of zero', () => {
+      expect(calculator.squareRoot(0)).toBe(0);
+    });
+
+    test('should calculate square root of one', () => {
+      expect(calculator.squareRoot(1)).toBe(1);
+    });
+
+    test('should calculate square root of non-perfect square', () => {
+      expect(calculator.squareRoot(2)).toBeCloseTo(1.414, 3);
+    });
+
+    test('should calculate square root of decimal number', () => {
+      expect(calculator.squareRoot(2.25)).toBe(1.5);
+    });
+
+    test('should calculate square root of large number', () => {
+      expect(calculator.squareRoot(10000)).toBe(100);
+    });
+
+    test('should throw error when square root of negative number', () => {
+      expect(() => {
+        calculator.squareRoot(-1);
+      }).toThrow('Cannot calculate square root of negative number');
+    });
+
+    test('should throw error when square root of negative decimal', () => {
+      expect(() => {
+        calculator.squareRoot(-16);
+      }).toThrow('Cannot calculate square root of negative number');
+    });
+  });
+
+  describe('Extended Integration Tests', () => {
+    test('should handle example operations from extended calculator image', () => {
+      expect(calculator.modulo(5, 2)).toBe(1);
+      expect(calculator.power(2, 3)).toBe(8);
+      expect(calculator.squareRoot(16)).toBe(4);
+    });
+
+    test('should combine basic and advanced operations', () => {
+      const a = calculator.add(10, 5);
+      const b = calculator.power(a, 2);
+      const c = calculator.modulo(b, 7);
+      expect(c).toBe(1);
+    });
+
+    test('should use square root in complex calculation', () => {
+      const a = calculator.multiply(4, 4);
+      const b = calculator.squareRoot(a);
+      expect(b).toBe(4);
+    });
+
+    test('should chain power operations', () => {
+      const a = calculator.power(2, 3);
+      const b = calculator.power(a, 2);
+      expect(b).toBe(64);
+    });
+  });
 });

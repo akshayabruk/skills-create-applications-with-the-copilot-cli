@@ -7,6 +7,10 @@
  * - Subtraction (-)
  * - Multiplication (×)
  * - Division (÷)
+ * And advanced mathematical operations:
+ * - Modulo (%)
+ * - Exponentiation (^)
+ * - Square Root (√)
  */
 
 class Calculator {
@@ -53,6 +57,43 @@ class Calculator {
     }
     return a / b;
   }
+
+  /**
+   * Modulo - Returns the remainder of a divided by b
+   * @param {number} a - Dividend (first number)
+   * @param {number} b - Divisor (second number)
+   * @returns {number} Remainder of a divided by b
+   * @throws {Error} When attempting modulo by zero
+   */
+  modulo(a, b) {
+    if (b === 0) {
+      throw new Error('Cannot perform modulo by zero');
+    }
+    return a % b;
+  }
+
+  /**
+   * Power - Raises base to the exponent
+   * @param {number} base - The base number
+   * @param {number} exponent - The exponent
+   * @returns {number} Base raised to the exponent
+   */
+  power(base, exponent) {
+    return Math.pow(base, exponent);
+  }
+
+  /**
+   * Square Root - Returns the square root of a number
+   * @param {number} n - The number to find the square root of
+   * @returns {number} Square root of n
+   * @throws {Error} When attempting to find square root of negative number
+   */
+  squareRoot(n) {
+    if (n < 0) {
+      throw new Error('Cannot calculate square root of negative number');
+    }
+    return Math.sqrt(n);
+  }
 }
 
 /**
@@ -61,56 +102,85 @@ class Calculator {
 function main() {
   const args = process.argv.slice(2);
 
-  if (args.length < 3) {
-    console.log('Usage: calculator <number1> <operation> <number2>');
-    console.log('Operations: add, subtract, multiply, divide');
+  if (args.length < 2) {
+    console.log('Usage: calculator <operation> <number1> [number2]');
+    console.log('');
+    console.log('Basic Operations (require 2 numbers):');
+    console.log('  calculator add <num1> <num2>');
+    console.log('  calculator subtract <num1> <num2>');
+    console.log('  calculator multiply <num1> <num2>');
+    console.log('  calculator divide <num1> <num2>');
+    console.log('  calculator modulo <num1> <num2>');
+    console.log('  calculator power <num1> <num2>');
+    console.log('');
+    console.log('Advanced Operations (require 1 number):');
+    console.log('  calculator sqrt <num>');
+    console.log('');
     console.log('Examples:');
-    console.log('  calculator 10 add 5');
-    console.log('  calculator 20 subtract 8');
-    console.log('  calculator 6 multiply 7');
-    console.log('  calculator 50 divide 5');
+    console.log('  calculator add 10 5');
+    console.log('  calculator modulo 5 2');
+    console.log('  calculator power 2 3');
+    console.log('  calculator sqrt 16');
     process.exit(1);
   }
 
-  const num1 = parseFloat(args[0]);
-  const operation = args[1].toLowerCase();
-  const num2 = parseFloat(args[2]);
-
-  if (isNaN(num1) || isNaN(num2)) {
-    console.error('Error: Both inputs must be valid numbers');
-    process.exit(1);
-  }
-
-  const calc = new Calculator();
+  const operation = args[0].toLowerCase();
+  
   let result;
+  const calc = new Calculator();
 
   try {
     switch (operation) {
       case 'add':
       case '+':
-        result = calc.add(num1, num2);
+        if (args.length < 3) throw new Error('Addition requires 2 numbers');
+        result = calc.add(parseFloat(args[1]), parseFloat(args[2]));
+        console.log(`${args[1]} + ${args[2]} = ${result}`);
         break;
       case 'subtract':
       case '-':
-        result = calc.subtract(num1, num2);
+        if (args.length < 3) throw new Error('Subtraction requires 2 numbers');
+        result = calc.subtract(parseFloat(args[1]), parseFloat(args[2]));
+        console.log(`${args[1]} - ${args[2]} = ${result}`);
         break;
       case 'multiply':
       case '*':
       case 'x':
-        result = calc.multiply(num1, num2);
+        if (args.length < 3) throw new Error('Multiplication requires 2 numbers');
+        result = calc.multiply(parseFloat(args[1]), parseFloat(args[2]));
+        console.log(`${args[1]} * ${args[2]} = ${result}`);
         break;
       case 'divide':
       case '/':
       case '÷':
-        result = calc.divide(num1, num2);
+        if (args.length < 3) throw new Error('Division requires 2 numbers');
+        result = calc.divide(parseFloat(args[1]), parseFloat(args[2]));
+        console.log(`${args[1]} / ${args[2]} = ${result}`);
+        break;
+      case 'modulo':
+      case '%':
+        if (args.length < 3) throw new Error('Modulo requires 2 numbers');
+        result = calc.modulo(parseFloat(args[1]), parseFloat(args[2]));
+        console.log(`${args[1]} % ${args[2]} = ${result}`);
+        break;
+      case 'power':
+      case '^':
+        if (args.length < 3) throw new Error('Power requires 2 numbers');
+        result = calc.power(parseFloat(args[1]), parseFloat(args[2]));
+        console.log(`${args[1]} ^ ${args[2]} = ${result}`);
+        break;
+      case 'sqrt':
+      case 'squareroot':
+      case '√':
+        if (args.length < 2) throw new Error('Square root requires 1 number');
+        result = calc.squareRoot(parseFloat(args[1]));
+        console.log(`√${args[1]} = ${result}`);
         break;
       default:
         console.error(`Error: Unknown operation '${operation}'`);
-        console.error('Supported operations: add, subtract, multiply, divide');
+        console.error('Supported operations: add, subtract, multiply, divide, modulo, power, sqrt');
         process.exit(1);
     }
-
-    console.log(`${num1} ${operation} ${num2} = ${result}`);
   } catch (error) {
     console.error(`Error: ${error.message}`);
     process.exit(1);
